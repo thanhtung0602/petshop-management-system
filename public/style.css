@@ -1,0 +1,151 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap');
+body { font-family: 'Inter', sans-serif; }
+/* 1. Container giữ vị trí */
+.notification-container {
+    position: relative;
+    display: inline-block;
+    margin-right: 20px;
+    cursor: pointer;
+}
+
+/* 2. Icon chuông */
+.bell-icon {
+    font-size: 24px;
+    position: relative;
+}
+
+/* 3. Chấm đỏ đếm số (Badge) */
+.badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background-color: red;
+    color: white;
+    font-size: 12px;
+    padding: 2px 6px;
+    border-radius: 50%;
+    border: 1px solid white;
+}
+
+/* 4. Hộp danh sách xổ xuống (Mặc định ẩn) */
+.noti-dropdown {
+    display: none; 
+    position: absolute;
+    right: 0;
+    top: 35px;
+    background-color: white;
+    min-width: 300px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    z-index: 1000;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+/* 5. Header và List */
+.noti-header {
+    background-color: #f1f1f1;
+    padding: 10px;
+    font-weight: bold;
+    border-bottom: 1px solid #ddd;
+}
+
+#noti-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+#noti-list li {
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+    font-size: 14px;
+}
+
+#noti-list li:hover {
+    background-color: #f9f9f9;
+}
+
+/* Style cho thông báo chưa đọc */
+.unread {
+    background-color: #e8f4ff;
+    font-weight: bold;
+}
+
+/* Hiệu ứng dropdown */
+.animate-fade-in-down {
+    animation: fadeInDown 0.2s ease-out;
+}
+
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Class cho tin chưa đọc (Dùng trong JS) */
+.unread {
+    background-color: #eff6ff !important; 
+    font-weight: 600;
+    color: #1e40af; 
+}
+
+.input-style {
+    width: 100%; padding: 12px 16px; border: 1px solid #e5e7eb; border-radius: 12px; outline: none; transition: 0.2s;
+}
+.input-style:focus { border-color: #6366f1; box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2); }
+
+.btn-primary { background: #4f46e5; color: white; padding: 12px; border-radius: 12px; font-weight: 700; transition: 0.2s; }
+.btn-primary:hover { background: #4338ca; }
+
+.btn-success { background: #10b981; color: white; padding: 12px; border-radius: 12px; font-weight: 700; transition: 0.2s; }
+.btn-success:hover { background: #059669; }
+
+.nav-item { display: flex; align-items: center; gap: 12px; padding: 12px 16px; color: #6b7280; font-weight: 600; border-radius: 12px; cursor: pointer; transition: 0.2s; }
+.nav-item:hover { background: #f3f4f6; color: #4f46e5; }
+.nav-item.active { background: #e0e7ff; color: #4338ca; }
+
+@keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+.animate-slide-up { animation: slideUp 0.3s ease-out; }
+
+/* Tìm label chứa radio, khi radio checked thì div anh em sẽ đổi màu */
+input[name="pay-method"]:checked + div {
+    border-color: #4f46e5 !important;
+    background-color: #eef2ff !important;
+    color: #4f46e5 !important;
+}
+
+/* Nút X thoát modal */
+.modal-close-btn:hover {
+    color: #ef4444;
+    transform: rotate(90deg);
+}
+
+.custom-scroll::-webkit-scrollbar {
+    width: 5px;
+}
+.custom-scroll::-webkit-scrollbar-track {
+    background: transparent;
+}
+.custom-scroll::-webkit-scrollbar-thumb {
+    background: #e2e8f0;
+    border-radius: 10px;
+}
+.custom-scroll::-webkit-scrollbar-thumb:hover {
+    background: #cbd5e1;
+}
+/* Hiệu ứng trượt vào từ bên phải */
+@keyframes fadeInRight {
+    from {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.animate-fade-in-right {
+    animation: fadeInRight 0.3s ease-out forwards;
+}
